@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3E8D6"
+    android:padding="20dp">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:id="@+id/headerCart"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_search">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your cart"
+            android:textColor="#8F4C5A"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_cart"
+            app:tint="#8F4C5A" />
+    </LinearLayout>
+
+    <!-- LIST PRODUK CART -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollCart"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/headerCart"
+        android:layout_above="@id/bottomSection"
+        android:layout_marginTop="18dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtCartKosong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Keranjang masih kosong"
+                android:textColor="#6B4A45"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginTop="60dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/listCart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- TOTAL DAN TOMBOL -->
+    <LinearLayout
+        android:id="@+id/bottomSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:background="#B07A87"
+        android:padding="18dp">
+
+        <TextView
+            android:id="@+id/txtTotalItem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Item: 0"
+            android:textColor="#F3E8D6"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/txtTotalBelanja"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total price: Rp 0"
+            android:textColor="#F3E8D6"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCancel"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="cancel"
+                android:textAllCaps="false"
+                android:textColor="#F3E8D6"
+                android:background="@drawable/bg_cart_button"
+                android:layout_marginEnd="10dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnBuy"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="buy"
+                android:textAllCaps="false"
+                android:textColor="#F3E8D6"
+                android:background="@drawable/bg_cart_button" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>
